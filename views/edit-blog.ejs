@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Makaleyi Düzenle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+      tinymce.init({
+        selector: '.rich-editor',
+        height: 400,
+        menubar: false,
+        toolbar: 'undo redo | formatselect | bold italic backcolor | alignleft aligncenter alignright alignjustify | bullist numlist | removeformat'
+      });
+    </script>
+    <style>
+        body { font-family: 'Outfit', sans-serif; background: #FFF5F3; color: #333; margin: 0; padding: 40px; }
+        .edit-container { background: #fff; padding: 40px; border-radius: 15px; max-width: 800px; margin: auto; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        h1 { font-family: 'Nunito', sans-serif; color: #A3D2CA; margin-top:0;}
+        form { display: flex; flex-direction: column; gap: 20px; }
+        label { font-weight: 600; color: #555; }
+        input, textarea { padding: 15px; border: 2px solid #eee; border-radius: 8px; font-family: 'Outfit', sans-serif; width: 100%; box-sizing: border-box; font-size: 1rem; }
+        input:focus { border-color: #A3D2CA; outline: none; }
+        .btn { background: #A3D2CA; color: #fff; padding: 15px 20px; text-decoration: none; border-radius: 8px; font-weight: bold; border: none; cursor: pointer; text-align: center; }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .btn-cancel { background: #ccc; margin-top: 10px; }
+        .btn-cancel:hover { background: #bbb; }
+    </style>
+</head>
+<body>
+    <div class="edit-container">
+        <h1>Makaleyi Düzenle</h1>
+        <form action="/admin/update-blog" method="POST">
+            <input type="hidden" name="id" value="<%= blog.id %>">
+            
+            <label>Makale Başlığı</label>
+            <input type="text" name="title" value="<%= blog.title %>" required>
+            
+            <label>Tarih</label>
+            <input type="text" name="date" value="<%= blog.date %>" required>
+            
+            <label>Kısa Özet</label>
+            <input type="text" name="summary" value="<%= blog.summary %>" required>
+            
+            <label>Detaylı Makale İçeriği (Metin Editörü)</label>
+            <textarea name="details" class="rich-editor"><%= blog.details %></textarea>
+            
+            <button type="submit" class="btn">Değişiklikleri Kaydet</button>
+            <a href="/admin" class="btn btn-cancel">İptal ve Geri Dön</a>
+        </form>
+    </div>
+</body>
+</html>
