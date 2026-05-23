@@ -24,6 +24,29 @@ window.addEventListener('load', () => {
 
 document.addEventListener('DOMContentLoaded', () => {
     
+    // --- GSAP & Lenis Setup ---
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({
+        duration: 0.6, // Kaydırma hızını artırdık (eski değer 1.2'ydi)
+        easing: (t) => 1 - Math.pow(1 - t, 4), // Daha hızlı ve tepkisel bir ivme
+
+        direction: 'vertical',
+        gestureDirection: 'vertical',
+        smooth: true,
+        mouseMultiplier: 1,
+        smoothTouch: false,
+        touchMultiplier: 2,
+        infinite: false,
+    });
+
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+    // --- End Setup ---
+
     // 1. Header (Navigasyon Menüsü) Scroll Efekti (Glassmorphism)
     const header = document.querySelector('header');
     
@@ -35,28 +58,57 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 2. Intersection Observer ile Aşağıya Kaydırırken Elemanların Belirmesi (Fade-in)
+    // 2. GSAP ScrollTrigger ile Gelişmiş Animasyonlar
     const faders = document.querySelectorAll('.fade-in');
-
-    const appearOptions = {
-        threshold: 0.15, // Elemanın %15'i görününce animasyonu tetikle
-        rootMargin: "0px 0px -50px 0px"
-    };
-
-    const appearOnScroll = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) {
-                return;
-            } else {
-                entry.target.classList.add('appear');
-                observer.unobserve(entry.target); // Bir kere görününce takibi bırak
-            }
-        });
-    }, appearOptions);
-
+    
+    // Eski fade-in class'ı olanlar için genel GSAP animasyonu
     faders.forEach(fader => {
-        appearOnScroll.observe(fader);
+        // Zaten card ise atla, onları aşağıda stagger ile yapacağız
+        if(fader.classList.contains('projects') || fader.classList.contains('blog')) {
+            // Sadece başlık kısmına animasyon verelim
+            gsap.fromTo(fader.querySelector('.section-title'), 
+                { opacity: 0, y: 50 }, 
+                { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: fader, start: "top 85%" }}
+            );
+        } else {
+            gsap.fromTo(fader, 
+                { opacity: 0, y: 50 }, 
+                { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: fader, start: "top 85%" }}
+            );
+        }
     });
+
+    // Projeler (Card) için Stagger (Ahenkli geliş) Animasyonu
+    gsap.fromTo(".card", 
+        { y: 100, opacity: 0 },
+        {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: ".project-grid",
+                start: "top 85%",
+            }
+        }
+    );
+
+    // Blog (Makaleler) için Stagger Animasyonu
+    gsap.fromTo(".blog-card", 
+        { y: 100, opacity: 0 },
+        {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: ".blog-grid",
+                start: "top 85%",
+            }
+        }
+    );
 
     // 3. Menü Linklerine Tıklandığında Yumuşak Geçiş
     const links = document.querySelectorAll('.nav-links a');
@@ -174,6 +226,95 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // --- Gerçek Manyetik Butonlar (Magnetic Elements) ---
+    const magneticElements = document.querySelectorAll('.magnetic-btn');
+    magneticElements.forEach((el) => {
+        el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            gsap.to(el, { x: x * 0.4, y: y * 0.4, duration: 0.5, ease: 'power2.out' });
+        });
+        el.addEventListener('mouseleave', () => {
+            gsap.to(el, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1, 0.3)' });
+        });
+    });
+
+    // --- 3D Kart Eğimi (Tilt) Efekti ---
+    const tiltCards = document.querySelectorAll('.card');
+    tiltCards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -10; 
+            const rotateY = ((x - centerX) / centerX) * 10;
+            
+            gsap.to(card, {
+                rotateX: rotateX,
+                rotateY: rotateY,
+                transformPerspective: 1000,
+                duration: 0.5,
+                ease: "power1.out"
+            });
+        });
+        card.addEventListener('mouseleave', () => {
+            gsap.to(card, {
+                rotateX: 0,
+                rotateY: 0,
+                duration: 0.8,
+                ease: "power2.out"
+            });
+        });
+    });
+
+    // --- 3D Hero Parallax (Fare duyarlı) ---
+    const parallaxScene = document.querySelector('.parallax-scene');
+    if (parallaxScene && window.innerWidth >= 900) {
+        parallaxScene.addEventListener('mousemove', (e) => {
+            const rect = parallaxScene.getBoundingClientRect();
+            // Mouse pozisyonunu -1 ile 1 arasında normalize edelim
+            const x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+            const y = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+
+            const layers = parallaxScene.querySelectorAll('.parallax-layer');
+            layers.forEach(layer => {
+                const depth = layer.getAttribute('data-depth') || 0.2;
+                const moveX = x * depth * 50; // Hareket şiddeti (px)
+                const moveY = y * depth * 50;
+                
+                // Ayrıca çok hafif 3D dönüş ekleyelim
+                const rotateX = y * depth * 10;
+                const rotateY = -x * depth * 10;
+
+                gsap.to(layer, {
+                    x: moveX,
+                    y: moveY,
+                    rotateX: rotateX,
+                    rotateY: rotateY,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
+        });
+        
+        parallaxScene.addEventListener('mouseleave', () => {
+            const layers = parallaxScene.querySelectorAll('.parallax-layer');
+            layers.forEach(layer => {
+                gsap.to(layer, {
+                    x: 0,
+                    y: 0,
+                    rotateX: 0,
+                    rotateY: 0,
+                    duration: 1.5,
+                    ease: "elastic.out(1, 0.3)"
+                });
+            });
+        });
+    }
+
     // --- YENİ EKLENEN 6 ÖZELLİK ---
 
     // 1. Dark Mode Mantığı
@@ -200,18 +341,36 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Custom Cursor Takibi
+    // 2. Akıllı Özel İmleç (Advanced Custom Cursor)
     const cursor = document.querySelector('.cursor');
     if (cursor && window.innerWidth >= 900) {
+        // Yumuşak takip için GSAP quickTo kullanımı
+        gsap.set(cursor, { xPercent: -50, yPercent: -50 });
+        
+        let xTo = gsap.quickTo(cursor, "x", {duration: 0.15, ease: "power3"}),
+            yTo = gsap.quickTo(cursor, "y", {duration: 0.15, ease: "power3"});
+
         document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
+            xTo(e.clientX);
+            yTo(e.clientY);
         });
 
-        const hoverElements = document.querySelectorAll('a, button, input, textarea, .card');
-        hoverElements.forEach(el => {
+        const standardHover = document.querySelectorAll('a, button, input, textarea');
+        standardHover.forEach(el => {
             el.addEventListener('mouseenter', () => cursor.classList.add('cursor-grow'));
             el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-grow'));
+        });
+
+        const projectCards = document.querySelectorAll('.card');
+        projectCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                cursor.classList.add('cursor-explore');
+                cursor.innerHTML = "<span style='color:#fff; font-size:14px; font-weight:700; pointer-events:none; text-shadow: 0 2px 4px rgba(0,0,0,0.3);'>İncele</span>";
+            });
+            card.addEventListener('mouseleave', () => {
+                cursor.classList.remove('cursor-explore');
+                cursor.innerHTML = "";
+            });
         });
     }
 

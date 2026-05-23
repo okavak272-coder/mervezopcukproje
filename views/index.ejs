@@ -27,6 +27,11 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Mesh Gradient Arkaplan Dokusu -->
+    <div class="mesh-gradient mesh-1"></div>
+    <div class="mesh-gradient mesh-2"></div>
+    <div class="mesh-gradient mesh-3"></div>
+
     <!-- Okuma İlerleme Çubuğu -->
     <div class="progress-bar" id="progressBar"></div>
 
@@ -65,14 +70,22 @@
     </header>
 
     <!-- Karşılama Alanı (Hero Section) -->
-    <section id="hero" class="hero fade-in">
-        <div class="hero-content">
-            <h1>Merhaba, ben <span class="highlight">Merve.</span></h1>
-            <p>Çocuk gelişiminde bilimsel temellerle, sıcacık ve pratik çözümler üretiyorum. Geleceğin ışığı çocukları anlamak, dünyayı güzelleştirmektir.</p>
-            <a href="#about" class="btn primary-btn ripple magnetic-btn">Daha Fazla Keşfet</a>
+    <section id="hero" class="hero fade-in parallax-scene">
+        <!-- 3D Arka Plan Objeleri -->
+        <div class="parallax-layer floating-object obj-cube" data-depth="0.2"></div>
+        <div class="parallax-layer floating-object obj-sphere" data-depth="0.5"></div>
+        <div class="parallax-layer floating-object obj-pyramid" data-depth="-0.3"></div>
+        <div class="parallax-layer floating-object obj-ring" data-depth="0.1"></div>
+
+        <div class="hero-content parallax-layer" data-depth="0.1">
+            <h1 class="parallax-layer" data-depth="0.2">Merhaba, ben <span class="highlight">Merve.</span></h1>
+            <p class="parallax-layer" data-depth="0.15">Çocuk gelişiminde bilimsel temellerle, sıcacık ve pratik çözümler üretiyorum. Geleceğin ışığı çocukları anlamak, dünyayı güzelleştirmektir.</p>
+            <div class="parallax-layer" data-depth="0.3">
+                <a href="#about" class="btn primary-btn ripple magnetic-btn">Daha Fazla Keşfet</a>
+            </div>
         </div>
-        <div class="hero-image">
-            <div class="blob-shape">
+        <div class="hero-image parallax-layer" data-depth="0.3">
+            <div class="blob-shape parallax-layer" data-depth="0.4">
                 <img src="<%= settings.heroImage %>" alt="Merve Zopcuk">
             </div>
         </div>
@@ -131,8 +144,16 @@
         </div>
     </section>
 
+    <!-- Geçiş Dalgası 1 (Hero -> Hakkımda için, Hero'nun altına eklenmeli ama burada Hakkımda sonrasına ekleyeceğiz) -->
+    <div style="width: 100%; overflow: hidden; line-height: 0;">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="display: block; width: calc(100% + 1.3px); height: 70px;">
+            <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="var(--surface-color)" opacity="0.3"></path>
+            <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V120H0Z" fill="var(--primary-color)" opacity="0.1"></path>
+        </svg>
+    </div>
+
     <!-- Çalışmalar ve Projeler -->
-    <section id="projects" class="projects section-padding fade-in">
+    <section id="projects" class="projects section-padding">
         <h2 class="section-title">Neler <span class="highlight">Yapıyorum?</span></h2>
         <div class="project-grid">
             <% projects.forEach(project => { %>
@@ -185,8 +206,15 @@
         </div>
     </section>
 
+    <!-- Geçiş Dalgası 2 (Yorumlar -> Blog) -->
+    <div style="width: 100%; overflow: hidden; line-height: 0;">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="display: block; width: calc(100% + 1.3px); height: 50px; transform: rotate(180deg);">
+            <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V120H0Z" fill="var(--secondary-color)" opacity="0.15"></path>
+        </svg>
+    </div>
+
     <!-- Blog / Makaleler -->
-    <section id="blog" class="blog section-padding fade-in">
+    <section id="blog" class="blog section-padding">
         <h2 class="section-title">Son <span class="highlight">Yazılarım</span></h2>
         <div class="blog-grid">
             <% blogs.forEach(blog => { %>
@@ -280,6 +308,11 @@
     <!-- Page Transition Overlay -->
     <div class="page-transition-overlay"></div>
 
+    <!-- Lenis & GSAP Scripts -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
     <script src="script.js"></script>
 </body>
 </html>

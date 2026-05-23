@@ -1,68 +1,82 @@
 {
     "projects": [
         {
-            "id": 1776171888023,
-            "title": "çocuk ve sağlık",
-            "summary": "Çocukların gelişim süreçlerini düzenli olarak takip ederek ailelere geri bildirimlerde bulundum. Ebeveynlere çocuk gelişimi konusunda rehberlik ederek ev ortamında uygulanabilecek destekleyici öneriler sundum.",
+            "id": 1779578368454,
+            "title": "oyun terapisti",
+            "summary": "Çocukların duygusal dışavurumlarını destekleyici eğitici materyal ve oyun tasarımları.",
             "details": "",
-            "image_url": "/uploads/1776171888013-WhatsApp-Image-2026-04-14-at-07.25.58.jpeg",
-            "badge": "Materyal Tasarımı"
+            "image_url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=400",
+            "badge": "oyun terapisti"
         },
         {
-            "id": 1776091975965,
-            "title": "Aile Danışmanlığı ve Gelişim Takibi",
+            "id": 1779578335638,
+            "title": "oyun gelişimi",
             "summary": "Çocukların gelişim süreçlerini düzenli olarak takip ederek ailelere geri bildirimlerde bulundum. Ebeveynlere çocuk gelişimi konusunda rehberlik ederek ev ortamında uygulanabilecek destekleyici öneriler sundum.",
             "details": "",
             "image_url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=400",
             "badge": "Materyal Tasarımı"
         },
         {
-            "id": 1775917025897,
-            "title": "oyun projesi",
-            "summary": "Çocukların duygusal dışavurumlarını destekleyici eğitici materyal ve oyun tasarımları.",
-            "details": "",
-            "image_url": "/uploads/1775917025884-Gemini_Generated_Image_r3s44nr3s44nr3s4-(1).png",
-            "badge": "Materyal Tasarımı"
+            "id": 1,
+            "title": "Erken Çocuklukta İnce Motor Gelişimi Destek Programı",
+            "summary": "3-5 yaş arası çocuklarda makas kullanma, kalem tutma gibi ince motor becerilerini geliştirmeye yönelik bireyselleştirilmiş atölye çalışmaları.",
+            "details": "<p><strong>Proje Kapsamı:</strong> İnce motor becerileri, çocuğun akademik hayatında yazı yazma gibi temel beceriler için kritik öneme sahiptir. Bu projede, oyun hamuru, boncuk dizme ve el işi kağıtlarıyla çocukların el-göz koordinasyonunu geliştiren 8 haftalık bir program tasarlanmış ve uygulanmıştır.</p>",
+            "image_url": "https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=400&q=80",
+            "badge": "Gelişim Programı"
         },
         {
-            "id": 1,
-            "title": "Oyun Terapisi Destekleri bölümü",
-            "summary": "Çocukların duygusal dışavurumlarını destekleyici eğitici materyal ve oyun tasarımları.",
-            "details": "<p><strong>Proje Özeti:</strong> Oyun terapisi, çocukların duygusal sorunlarını ve içsel çatışmalarını ifade etmeleri için harika bir araçtır. Bu proje kapsamında geliştirdiğim oyun setinde, çocukların olayları sembolik olarak canlandırabileceği karakter figürleri, özel duygu kartları ve hikaye tahtası materyalleri yer alıyor.</p>",
+            "id": 2,
+            "title": "Duygu İfade Kartları ve Oyun Terapisi Materyalleri",
+            "summary": "Çocukların karmaşık duygularını (öfke, korku, üzüntü) tanımalarına ve ifade etmelerine yardımcı olan özgün materyal tasarımları.",
+            "details": "<p><strong>Materyal İçeriği:</strong> Çocuklar yetişkinler gibi duygularını kelimelerle ifade etmekte zorlanabilirler. Bu nedenle 'duygu yüzleri' kartları ve duygu termometresi gibi araçlar tasarlanarak oyun terapisi seanslarında kullanılmıştır.</p>",
             "image_url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=400&q=80",
             "badge": "Materyal Tasarımı"
         },
         {
-            "id": 2,
-            "title": "0-6 Yaş Gelişim Evreleri",
-            "summary": "Fiziksel, bilişsel ve duygusal aşamaların detaylı analizi ve pratik aile gözlemlerim.",
-            "details": "<p><strong>İnceleme Kapsamı:</strong> 0-6 yaş arası altın çağ olarak nitelendirilen bu dönemde çocukların motor becerilerinden dil edinimine kadar tüm alanlardaki kilometre taşlarını inceledim. Gözlemsel notlar ve bilimsel kaynaklarla desteklenen detaylı raporlar oluşturdum.</p>",
-            "image_url": "https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=400&q=80",
-            "badge": "Akademik Makale"
+            "id": 3,
+            "title": "Otizm Spektrumunda Sosyal Beceri Atölyesi",
+            "summary": "OSB tanısı almış çocukların akran iletişimi, sıra bekleme ve ortak dikkat becerilerini destekleyici grup oyunları projesi.",
+            "details": "<p><strong>Atölye Hedefleri:</strong> Çocukların yapılandırılmış ortamlarda sosyal kuralları öğrenmesi ve bu kuralları doğal ortamlara genelleyebilmesi amaçlanmıştır. 4 kişilik küçük gruplarla haftalık seanslar düzenlenmiştir.</p>",
+            "image_url": "https://images.unsplash.com/photo-1587691592099-24045742c181?auto=format&fit=crop&w=400&q=80",
+            "badge": "Özel Eğitim"
         },
         {
-            "id": 3,
-            "title": "Bilişsel Gelişim Aktiviteleri",
-            "summary": "Çocukların problem çözme becerilerini artıran akademik vaka analizleri ve interaktif etkinlikler.",
-            "details": "<p><strong>Etkinlik Amacı:</strong> Piagetyen teoriye göre hazırlanmış bu bilişsel aktiviteler, çocukların soyut düşünme ve nesne sürekliliği algılarını uyaracak şekilde kurgulandı.</p>",
-            "image_url": "https://plus.unsplash.com/premium_photo-1663045610815-5c1cfb9b23b1?auto=format&fit=crop&w=400&q=80",
-            "badge": "Vaka Eğitimi"
+            "id": 4,
+            "title": "Bilinçli Ebeveynlik Seminerleri (0-6 Yaş)",
+            "summary": "Ebeveynlere sınır koyma, pozitif disiplin ve ekran yönetimi konularında verilen interaktif eğitim seminerleri dizisi.",
+            "details": "<p><strong>Seminer İçeriği:</strong> Ağlama krizleri (tantrum), uyku rutini oluşturma ve güvenli bağlanma gibi konularda 150'den fazla ebeveyne bilimsel temelli ve pratik çözümler sunulmuştur.</p>",
+            "image_url": "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=400&q=80",
+            "badge": "Aile Danışmanlığı"
         }
     ],
     "blogs": [
         {
             "id": 1,
-            "title": "2 Yaş Sendromu ile Nasıl Başa Çıkılır?",
-            "summary": "Kriz anlarında sakin kalmanın yolları ve sınır koymanın pedagojik incelikleri...",
-            "details": "<p><strong>İki yaş sendromu</strong>, çocukların bağımsızlıklarını ilan ettikleri ve 'Benliğin inşası' olarak bilinen muazzam doğal bir evredir. Bu süreçte çocuk sıklıkla 'hayır' kelimesini kullanır ve kendi dediğinin olmasını ister.</p>",
-            "date": "12 Ekim 2026"
+            "title": "2 Yaş Sendromu: Krizleri Nasıl Fırsata Çeviririz?",
+            "date": "15 Mayıs 2026",
+            "summary": "İnatlaşma ve öfke nöbetlerinin ardındaki gelişimsel ihtiyacı anlamak ve sınırları sevgiyle çizmek üzerine pratik ipuçları.",
+            "details": "<p><strong>İki yaş sendromu</strong>, çocukların bağımsızlıklarını ilan ettikleri ve 'Benliğin inşası' olarak bilinen muazzam doğal bir evredir. Bu süreçte çocuk sıklıkla 'hayır' kelimesini kullanır. Bu inatlaşmayı bir çatışma değil, çocuğun bireyleşme çabası olarak okumak gerekir. Çocuğa seçenekler sunarak (Örn: Mavi bardağı mı istersin kırmızı bardağı mı?) kontrol hissini tatmin etmek, krizleri büyük oranda azaltır.</p>"
         },
         {
             "id": 2,
-            "title": "Ekran Süresi Çocukları Nasıl Etkiler?",
-            "summary": "Teknolojinin çocukların bilişsel süreçlerine olan etkisi üzerine son akademik çalışmalar...",
-            "details": "<p>Amerikan Psikiyatri Birliği'nin güncel verilerine göre 0-2 yaş arasındaki çocukların ekranla buluşması beynin frontal korteks gelişimini pasif duruma getirmektedir. Çocukların ekran karşısında uzun kalması bilişsel gelişimine ket vurur.</p>",
-            "date": "05 Eylül 2026"
+            "title": "Oyun Sadece Oyun Değildir: Oyun Terapisinin Gücü",
+            "summary": "Kuşlar uçar, balıklar yüzer, çocuklar oynar. Çocukların iç dünyasına açılan en güvenli kapı olan oyun terapisine dair merak edilenler.",
+            "details": "<p>Yetişkinler için psikoterapi ne ise, çocuklar için de oyun terapisi odur. Çocuklar yaşadıkları travmaları, korkuları veya günlük streslerini kelimelerle değil, oyuncaklar aracılığıyla anlatırlar. Terapötik oyun odasında çocuk, kendi dünyasının yöneticisi olur ve terapistin şartsız kabulü ile iyileşme süreci başlar.</p>",
+            "date": "02 Mayıs 2026"
+        },
+        {
+            "id": 3,
+            "title": "Erken Çocuklukta Ekran Süresi: Nerede Dur Demeliyiz?",
+            "summary": "Tablet ve telefonların çocukların dikkat süresi, dil gelişimi ve uyku kalitesi üzerindeki etkilerine dair son bilimsel veriler.",
+            "details": "<p>Amerikan Pediatri Akademisi'nin güncel verilerine göre 0-18 ay arasındaki çocukların ekranla kesinlikle temas etmemesi gerekmektedir. Erken yaşta yoğun ekran maruziyeti, beynin dikkat ve dürtü kontrolünden sorumlu olan frontal korteks gelişimini olumsuz etkiler. Ekran süresi yerine yüz yüze etkileşim ve serbest oyun, dil ve zihin gelişimi için en iyi alternatiftir.</p>",
+            "date": "18 Nisan 2026"
+        },
+        {
+            "id": 4,
+            "title": "Kardeş Kıskançlığı Doğal Bir Süreçtir",
+            "summary": "Yeni bir kardeşin gelişine çocuğu nasıl hazırlamalıyız? Kardeşler arası rekabeti azaltmanın pedagojik yolları.",
+            "details": "<p>Tahtının sarsıldığını hisseden bir çocukta kıskançlık görülmesi son derece doğaldır. Ebeveynlerin 'Sen artık abisin/ablasın' gibi çocuğa ağır sorumluluklar yükleyen cümlelerden kaçınması gerekir. Kardeş gelmeden önce ve geldikten sonra çocuğun rutinlerini olabildiğince korumak ve ona özel 'baş başa' zamanlar yaratmak, bu sürecin en sağlıklı ilacıdır.</p>",
+            "date": "05 Nisan 2026"
         }
     ],
     "settings": {
@@ -96,6 +110,27 @@
             "email": "okavak272@gmail.com",
             "message": "hayırlı olsun güzel :)\r\n",
             "date": "19.04.2026 16:03:18"
+        },
+        {
+            "id": 1777808365669,
+            "name": "özgür",
+            "email": "okavak272@gmail.com",
+            "message": "merhaba",
+            "date": "03.05.2026 14:39:25"
+        },
+        {
+            "id": 1778249126087,
+            "name": "merve ",
+            "email": "okavak272@gmail.com",
+            "message": "tebrikler çok başarılı bir uzmansınız",
+            "date": "08.05.2026 17:05:26"
+        },
+        {
+            "id": 1779143610122,
+            "name": "özgür",
+            "email": "okavak272@gmail.com",
+            "message": "merhaba",
+            "date": "19.05.2026 01:33:30"
         }
     ]
 }

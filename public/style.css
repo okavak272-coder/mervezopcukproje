@@ -31,16 +31,41 @@ body.dark-mode {
 }
 
 html {
-    scroll-behavior: smooth;
+    /* Lenis JS ile çakışmaması için scroll-behavior: smooth kaldırıldı */
 }
 
 body {
     font-family: var(--font-body);
     background-color: var(--background);
+    /* Nokta deseni (Dot Grid) ekleyerek boşluk hissini kırıyoruz */
+    background-image: radial-gradient(var(--text-muted) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-attachment: fixed;
     color: var(--text-main);
     line-height: 1.6;
     overflow-x: hidden;
     transition: background-color 0.5s ease, color 0.5s ease;
+    position: relative;
+}
+
+/* Mesh Gradient (Büyük Flulaşmış Renk Küreleri) */
+.mesh-gradient {
+    position: fixed; /* absolute yerine fixed yaptık ki sayfa boyunu uzatmasın */
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.3;
+    z-index: -1;
+    pointer-events: none;
+    animation: drift 20s infinite alternate ease-in-out;
+}
+
+.mesh-1 { width: 40vw; height: 40vw; top: -10%; left: -10%; background: var(--primary-color); }
+.mesh-2 { width: 50vw; height: 50vw; top: 40%; right: -20%; background: var(--secondary-color); }
+.mesh-3 { width: 60vw; height: 60vw; bottom: -10%; left: 20%; background: #ffd166; }
+
+@keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 100px) scale(1.1); }
 }
 
 /* Okuma İlerleme Çubuğu */
@@ -229,10 +254,84 @@ nav {
     padding: 150px 10% 100px;
     gap: 50px;
     min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 3D Parallax Ayarları */
+.parallax-scene {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.parallax-layer {
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+}
+
+/* Uçuşan 3D Geometrik Şekiller */
+.floating-object {
+    position: absolute;
+    z-index: 0;
+    opacity: 0.6;
+    pointer-events: none;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.obj-cube {
+    width: 60px;
+    height: 60px;
+    top: 20%;
+    left: 10%;
+    border-radius: 12px;
+    transform: rotate3d(1, 1, 1, 45deg);
+    animation: float-3d 10s infinite ease-in-out alternate;
+}
+
+.obj-sphere {
+    width: 80px;
+    height: 80px;
+    bottom: 30%;
+    left: 40%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ff9482, var(--primary-color));
+    box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1);
+    animation: float-3d 12s infinite ease-in-out alternate-reverse;
+}
+
+.obj-pyramid {
+    width: 0;
+    height: 0;
+    top: 60%;
+    right: 10%;
+    background: transparent;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 50px solid var(--secondary-color);
+    transform: rotate3d(0, 1, 0, 45deg) rotateZ(15deg);
+    animation: float-3d 15s infinite ease-in-out alternate;
+}
+
+.obj-ring {
+    width: 100px;
+    height: 100px;
+    top: 15%;
+    right: 25%;
+    background: transparent;
+    border: 15px solid var(--primary-color);
+    border-radius: 50%;
+    transform: rotate3d(1, 0, 0, 60deg);
+    animation: float-3d 8s infinite ease-in-out alternate-reverse;
+}
+
+@keyframes float-3d {
+    0% { transform: translateY(0) rotate3d(1, 1, 1, 0deg); }
+    100% { transform: translateY(-30px) rotate3d(1, 1, 1, 90deg); }
 }
 
 .hero-content {
     flex: 1;
+    z-index: 1;
 }
 
 .hero-content h1 {
@@ -261,25 +360,37 @@ nav {
 .primary-btn {
     background-color: var(--primary-color);
     color: #fff;
-    box-shadow: 0 10px 20px rgba(255, 170, 156, 0.3);
+    box-shadow: 0 6px 0 #e5998c, 0 10px 20px rgba(255, 170, 156, 0.4);
 }
 
 .primary-btn:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     background-color: #ff9482;
-    box-shadow: 0 15px 25px rgba(255, 170, 156, 0.4);
+    box-shadow: 0 4px 0 #e5998c, 0 15px 25px rgba(255, 170, 156, 0.5);
+}
+
+.primary-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #e5998c, 0 5px 10px rgba(255, 170, 156, 0.3);
 }
 
 .secondary-btn {
     background-color: transparent;
     color: var(--primary-color);
     border: 2px solid var(--primary-color);
+    box-shadow: 0 6px 0 transparent;
 }
 
 .secondary-btn:hover {
     background-color: var(--primary-color);
     color: #fff;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 #e5998c;
+}
+
+.secondary-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 transparent;
 }
 
 .hero-image {
@@ -361,6 +472,8 @@ nav {
     box-shadow: 0 10px 30px rgba(0,0,0,0.04);
     transition: var(--transition);
     border: 1px solid rgba(255, 255, 255, 0.6);
+    transform-style: preserve-3d;
+    perspective: 1000px;
 }
 
 body.dark-mode .card {
@@ -370,7 +483,7 @@ body.dark-mode .card {
 
 .card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.08), 0 0 40px rgba(255, 170, 156, 0.4); /* Glow Efekti */
     background: rgba(255, 255, 255, 0.7);
 }
 
@@ -382,6 +495,9 @@ body.dark-mode .card:hover {
     position: relative;
     height: 220px;
     overflow: hidden;
+    transform: translateZ(30px);
+    border-radius: 24px 24px 0 0;
+    transition: transform 0.5s ease;
 }
 
 .card-img-wrapper img {
@@ -420,17 +536,23 @@ body.dark-mode .card:hover {
 
 .card-content {
     padding: 25px;
+    transform: translateZ(40px);
+    transition: transform 0.5s ease;
 }
 
 .card-content h3 {
     font-size: 1.4rem;
     margin-bottom: 10px;
     color: var(--text-main);
+    transform: translateZ(50px);
+    transition: transform 0.5s ease;
 }
 
 .card-content p {
     font-size: 1rem;
     color: var(--text-muted);
+    transform: translateZ(20px);
+    transition: transform 0.5s ease;
 }
 
 /* İletişim Alanı */
@@ -508,13 +630,32 @@ body.dark-mode .card:hover {
     transform: translateY(-5px);
 }
 
-/* Footer */
+/* Footer ve Waves */
+.footer-waves-container {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    background-color: var(--surface-color); /* Footer rengi ile kaynaşsın */
+}
+
+.footer-waves-container svg {
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 60px;
+}
+
 footer {
     text-align: center;
     padding: 30px;
     background-color: var(--surface-color);
     color: var(--text-muted);
     font-size: 0.9rem;
+    margin: 0;
+}
+
+footer p {
+    margin: 0;
+    padding: 0;
 }
 
 /* Fade-in Animasyonları JS için Sınıflar */
@@ -627,7 +768,7 @@ body.dark-mode .blog-card {
 
 .blog-card:hover {
     transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05), 0 0 30px rgba(163, 210, 202, 0.4); /* Glow Efekti */
     background: rgba(255, 255, 255, 0.6);
 }
 
@@ -998,19 +1139,28 @@ body.dark-mode .blog-card:hover {
     border-radius: 50%;
     pointer-events: none;
     z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+    transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
     mix-blend-mode: difference;
     display: none;
+    align-items: center;
+    justify-content: center;
 }
 @media (min-width: 900px) {
-    .cursor { display: block; }
+    .cursor { display: flex; }
 }
 .cursor.cursor-grow {
     width: 50px;
     height: 50px;
     background: rgba(255, 170, 156, 0.4);
     mix-blend-mode: normal;
+}
+.cursor.cursor-explore {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 100, 80, 0.9);
+    mix-blend-mode: normal;
+    border: 1px solid #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
 }
 
 /* 3. Kayan Yazı Bantları (Marquee) */
